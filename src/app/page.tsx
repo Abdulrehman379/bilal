@@ -1,103 +1,102 @@
-import Image from "next/image";
+"use client"
+import React, { useState } from "react"
 
-export default function Home() {
+const Page: React.FC = () => {
+  const [page, setPage] = useState<"home" | "about" | "contact">("home")
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 text-gray-800 font-sans flex flex-col">
+      {/* Navbar */}
+      <header className="bg-white shadow-md fixed top-0 w-full z-10">
+        <nav className="flex justify-center gap-8 p-4 font-semibold text-lg">
+          <button onClick={() => setPage("home")} className={`${page==="home" ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-600"} hover:text-blue-500`}>Home</button>
+          <button onClick={() => setPage("about")} className={`${page==="about" ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-600"} hover:text-blue-500`}>About</button>
+          <button onClick={() => setPage("contact")} className={`${page==="contact" ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-600"} hover:text-blue-500`}>Contact</button>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      {/* Pages */}
+      <main className="pt-28 px-6 flex-1">
+        {/* Home Page */}
+        {page==="home" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h1 className="text-5xl font-extrabold text-blue-700">Welcome to Abdul Rehman's Website</h1>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Ye website Next.js 15, TypeScript aur TailwindCSS ka use karke banayi gayi hai. 
+              Home page par aapko ek clean aur professional hero section milega jo user ko attract karta hai. 
+              Neeche features aur highlights diye gaye hain jo website ki khasusiyat ko batate hain.
+            </p>
+
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Business Team" className="mx-auto rounded-xl shadow-lg w-128 max-w-3xl"/>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+              <div className="p-6 bg-white rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-blue-600 mb-2">🚀 Fast Performance</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">Next.js ke SSR aur SSG features ki wajah se ye website lightning-fast load hoti hai aur SEO-friendly hai.</p>
+              </div>
+              <div className="p-6 bg-white rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-blue-600 mb-2">🎨 Modern UI</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">TailwindCSS ki madad se clean aur stylish UI banayi gayi hai jo responsive aur professional hai.</p>
+              </div>
+              <div className="p-6 bg-white rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-blue-600 mb-2">⚡ Scalable Code</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">TypeScript use karne se code scalable aur maintainable hai, jo bade projects ke liye perfect hai.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* About Page */}
+        {page==="about" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl font-bold text-blue-700">About Abdul Rehman</h2>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Main Abdul Rehman hoon, ek passionate web developer jo modern web apps aur professional websites banata hoon. 
+              Mera focus hamesha clean design, responsive layouts aur fast performance par hota hai.
+            </p>
+
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="About" className="rounded-lg shadow-md w-128 mx-auto"/>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <h3 className="text-2xl font-semibold text-blue-600 mb-3">🎯 Mission</h3>
+                <p className="text-gray-600">Mera mission hai ke har business aur individual ke liye ek strong online presence banayi jaye jo unke goals ko support kare.</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <h3 className="text-2xl font-semibold text-blue-600 mb-3">👨‍💻 Skills</h3>
+                <ul className="list-disc text-gray-600 text-left pl-5 space-y-2">
+                  <li>Next.js 15 & React</li>
+                  <li>TypeScript Development</li>
+                  <li>TailwindCSS UI Design</li>
+                  <li>Responsive Web Apps</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Contact Page */}
+        {page==="contact" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl font-bold text-blue-700">Contact</h2>
+            <p className="text-lg text-gray-700">Neeche diye gaye details ke zariye aap mujhse rabta kar saktay hain:</p>
+
+            <div className="space-y-3 text-lg">
+              <a href="mailto:abdulrehmanbhatti976@gmail.com" className="block text-blue-600 hover:underline">📧 abdulrehmanbhatti976@gmail.com</a>
+              <a href="tel:+923458229007" className="block text-blue-600 hover:underline">📞 345 8229007</a>
+            </div>
+
+            <form className="bg-white p-6 rounded-lg shadow-md max-w-xl mx-auto space-y-4 mt-6">
+              <input type="text" placeholder="Your Name" className="w-full border rounded-lg p-3"/>
+              <input type="email" placeholder="Your Email" className="w-full border rounded-lg p-3"/>
+              <textarea placeholder="Your Message" className="w-full border rounded-lg p-3 h-28"/>
+              <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Send Message</button>
+            </form>
+          </section>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
-  );
+  )
 }
+
+export default Page
